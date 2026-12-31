@@ -1,0 +1,121 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 10%, #2b2370, #07061a 70%);
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+#fireworks, #confetti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+main { z-index: 1; position: relative; max-width: 640px; margin: auto; padding: 32px 16px; }
+
+h1 {
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  color: #ffd66b;
+  animation: drop 1s ease-out both, glow 2s ease-in-out 1s infinite alternate;
+}
+h1 span { display: block; font-size: 1.4em; letter-spacing: 6px; }
+
+.frame {
+  margin: 24px auto;
+  aspect-ratio: 3 / 2;
+  border: 4px solid #ffd66b;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 35px rgba(255, 214, 107, .5);
+  animation: zoom 1s .4s ease-out both, float 4s 1.4s ease-in-out infinite;
+}
+.frame img { width: 100%; height: 100%; object-fit: cover; }
+
+.msg { font-size: 1.2rem; line-height: 1.6; animation: fade 1s 1s both; }
+.from { margin-top: 8px; color: #6be7ff; animation: fade 1s 1.4s both; }
+.sign { display: block; margin-top: 4px; font-size: 1.6rem; color: #fff; }
+
+button {
+  font: inherit;
+  font-weight: 700;
+  padding: 14px 34px;
+  border: 0;
+  border-radius: 999px;
+  background: #ffd66b;
+  color: #15102f;
+  cursor: pointer;
+  animation: pulse 1.5s infinite;
+}
+#celebrate { margin-top: 20px; }
+
+.piece { position: absolute; top: -20px; width: 8px; height: 14px; animation: fall linear forwards; }
+
+@keyframes drop  { from { opacity: 0; transform: translateY(-60px); } }
+@keyframes zoom  { from { opacity: 0; transform: scale(.6); } }
+@keyframes fade  { from { opacity: 0; transform: translateY(20px); } }
+@keyframes float { 50% { transform: translateY(-10px); } }
+@keyframes pulse { 50% { transform: scale(1.07); } }
+@keyframes glow  { to { text-shadow: 0 0 25px #ff9d3c; } }
+@keyframes fall  { to { transform: translateY(105vh) rotate(720deg); } }
+
+.contact { margin: 24px 0; }
+.contact form { display: grid; gap: 10px; margin-top: 12px; }
+.contact textarea {
+  font: inherit;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #6b62b8;
+  background: #17133d;
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+  .piece { display: none; }
+}
+
+/* Small phones */
+@media (max-width: 420px) {
+  main { padding: 24px 14px; }
+}
+
+/* Laptop and desktop: photo on the left, message and form on the right */
+@media (min-width: 900px) {
+  main {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    column-gap: 48px;
+    align-content: center;
+    max-width: 1080px;
+    min-height: 100vh;
+    padding: 24px 32px;
+  }
+  h1 { grid-column: 1 / -1; font-size: clamp(2rem, 6vh, 3.5rem); line-height: 1.15; }
+  h1 span { display: inline; margin-left: 16px; font-size: 1em; }
+  .frame { grid-column: 1; grid-row: 2 / span 4; align-self: center; width: 100%; }
+  .msg, .from, #celebrate, .contact { grid-column: 2; }
+  .msg { align-self: end; margin-top: 24px; }
+  #celebrate { justify-self: center; margin-top: 12px; }
+  .contact { margin: 20px 0 0; }
+}
+
+/* Full-screen tap screen, shown only if the browser blocks the song */
+#opener {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  border-radius: 0;
+  background: rgba(7, 6, 26, .92);
+  color: #ffd66b;
+  font-size: 1.8rem;
+  animation: none;
+}
+#opener[hidden] { display: none; }
