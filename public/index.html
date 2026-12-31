@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Happy New Year 2027</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+
+  <div id="confetti" aria-hidden="true"></div>
+
+  <audio id="song" src="music.mp3" preload="auto"></audio>
+  <button id="opener" type="button" hidden>Tap to open 🎁</button>
+
+  <button id="opener" type="button" hidden>Tap to open 🎁</button>
+
+  <main>
+    <h1>Happy New Year <span>2027</span></h1>
+    <figure class="frame">
+      <img src="photo.png" alt="Elderly man with a white beard and green turban">
+    </figure>
+
+    <p class="msg">Just like this song, may your New Year begin with a smile and fill your life with happiness! ❤️🎶</p>
+    <p class="from">With warm wishes,<strong class="sign">S.S. Sheikh</strong></p>
+    <button id="celebrate" type="button">Celebrate 🎉</button>
+
+    <section class="contact">
+      <h2>Any message for me?</h2>
+      <form id="msgForm">
+        <textarea id="message" maxlength="200" placeholder="Your message" aria-label="Your message" required></textarea>
+        <button type="submit">Send message</button>
+        <p id="status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
